@@ -86,13 +86,13 @@ type KnowledgeDocumentReserve struct {
 	SourceAccess                                                 *knowledgesdk.KnowledgeDocumentSourceAccess `json:",omitempty"`
 }
 type KnowledgeDocumentLease struct {
-	RuntimeID   string    `json:"runtime_id"`
-	WorkspaceID string    `json:"workspace_id"`
-	LibraryID   string    `json:"library_id"`
-	DocumentID  string    `json:"document_id"`
-	Owner       string    `json:"owner"`
-	Token       int64     `json:"token"`
-	ExpiresAt   time.Time `json:"expires_at"`
+	RuntimeID  string    `json:"runtime_id"`
+	TenantID   string    `json:"tenant_id"`
+	LibraryID  string    `json:"library_id"`
+	DocumentID string    `json:"document_id"`
+	Owner      string    `json:"owner"`
+	Token      int64     `json:"token"`
+	ExpiresAt  time.Time `json:"expires_at"`
 }
 type KnowledgeDocumentProgress struct {
 	Event, IndexStatus, ErrorCode         string

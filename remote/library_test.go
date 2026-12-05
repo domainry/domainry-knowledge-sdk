@@ -16,7 +16,7 @@ import (
 )
 
 func TestRemoteLibraryRetrievalKeepsScopeAndDoesNotFallBack(t *testing.T) {
-	authority := knowledgesdk.Authority{Known: true, RuntimeID: "runtime-a", WorkspaceID: "workspace-a", UserID: "reader-a", RoleKey: "support"}
+	authority := knowledgesdk.Authority{Known: true, RuntimeID: "runtime-a", TenantID: "tenant-a", UserID: "reader-a", RoleKey: "support"}
 	var operations []string
 	var operationsMu sync.Mutex
 	var revoked, wrongScope atomic.Bool

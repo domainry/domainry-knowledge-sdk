@@ -137,9 +137,9 @@ type KnowledgeDocumentReindexService interface {
 }
 
 // Storage is library-scoped, private, and independent of uploader membership.
-// Runtime/workspace/library/document are trusted application facts. Deletion
+// Runtime/tenant/library/document are trusted application facts. Deletion
 // must permanently fence late puts, including after host restarts.
-type KnowledgeDocumentStorageScope struct{ RuntimeID, WorkspaceID, LibraryID string }
+type KnowledgeDocumentStorageScope struct{ RuntimeID, TenantID, LibraryID string }
 type KnowledgeDocumentStorage interface {
 	PutKnowledgeDocumentContent(context.Context, KnowledgeDocumentStorageScope, string, string, int64, io.Reader) (string, error)
 	OpenKnowledgeDocumentContent(context.Context, KnowledgeDocumentStorageScope, string, string, string, int64) (io.ReadSeekCloser, error)

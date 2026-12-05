@@ -57,7 +57,7 @@ type KnowledgeWebhookEvent struct {
 	ID          string    `json:"id"`
 	Type        string    `json:"type"`
 	Action      string    `json:"action"`
-	WorkspaceID string    `json:"workspace_id"`
+	TenantID    string    `json:"tenant_id"`
 	LibraryID   string    `json:"library_id"`
 	PageID      string    `json:"page_id,omitempty"`
 	ResourceID  string    `json:"resource_id,omitempty"`

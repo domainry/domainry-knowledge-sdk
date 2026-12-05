@@ -55,7 +55,7 @@ type Options struct {
 }
 
 type LibraryKnowledgeBinding struct {
-	WorkspaceID     string
+	TenantID        string
 	LibraryID       string
 	Source          knowledgesdk.Source
 	ManageDocuments bool

@@ -16,9 +16,9 @@ import (
 const MaxContentBytes int64 = 25 << 20
 
 type Authority struct {
-	RuntimeID   string `json:"runtime_id"`
-	WorkspaceID string `json:"workspace_id"`
-	SubjectID   string `json:"subject_id"`
+	RuntimeID string `json:"runtime_id"`
+	TenantID  string `json:"tenant_id"`
+	SubjectID string `json:"subject_id"`
 }
 
 type Upload struct {
@@ -41,7 +41,7 @@ type StreamUpload struct {
 
 type File struct {
 	ID          string    `json:"id"`
-	WorkspaceID string    `json:"workspace_id"`
+	TenantID    string    `json:"tenant_id"`
 	CreatedBy   string    `json:"created_by"`
 	Filename    string    `json:"filename"`
 	ContentType string    `json:"content_type"`

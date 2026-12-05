@@ -7,7 +7,7 @@ import (
 
 type KnowledgePageProjectionLease struct {
 	RuntimeID      string    `json:"runtime_id"`
-	WorkspaceID    string    `json:"workspace_id"`
+	TenantID       string    `json:"tenant_id"`
 	LibraryID      string    `json:"library_id"`
 	PageID         string    `json:"page_id"`
 	Version        int64     `json:"version"`

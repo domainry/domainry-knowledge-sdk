@@ -47,26 +47,26 @@ type ResponseMapping struct {
 // Transport is an optional host-supplied Connector transport used by tests and
 // specialized products; normal deployments leave it nil.
 type Config struct {
-	DocumentManagement                         bool
-	DocumentSourceProvider                     string
-	DocumentSourceID                           string
-	DocumentPermissionIDs                      []string
-	ReadPermissionIDs                          []string
-	AnalysisDocumentIDs                        []string
-	ResponseMapping                            *ResponseMapping
-	InvalidResponseMapping                     bool
-	InvalidAnalysisDocumentIDs                 bool
-	InvalidSearchConfig                        bool
+	DocumentManagement                      bool
+	DocumentSourceProvider                  string
+	DocumentSourceID                        string
+	DocumentPermissionIDs                   []string
+	ReadPermissionIDs                       []string
+	AnalysisDocumentIDs                     []string
+	ResponseMapping                         *ResponseMapping
+	InvalidResponseMapping                  bool
+	InvalidAnalysisDocumentIDs              bool
+	InvalidSearchConfig                     bool
 	BaseURL, APIKey, TeamID, KBID, WorkspaceID string
-	RuntimeID                                  string
-	TopK                                       int
-	SearchMode                                 string
-	SearchRerank                               *bool
-	SearchRecordKinds                          []string
-	Client                                     *http.Client
-	Transport                                  connector.Transport
-	PermissionIDs                              func(context.Context, knowledgesdk.Authority) ([]string, error)
-	AuthorizeWorkspace                         func(context.Context, knowledgesdk.Authority) error
+	RuntimeID                               string
+	TopK                                    int
+	SearchMode                              string
+	SearchRerank                            *bool
+	SearchRecordKinds                       []string
+	Client                                  *http.Client
+	Transport                               connector.Transport
+	PermissionIDs                           func(context.Context, knowledgesdk.Authority) ([]string, error)
+	AuthorizeTenant                         func(context.Context, knowledgesdk.Authority) error
 }
 
 func (config Config) Configured() bool {

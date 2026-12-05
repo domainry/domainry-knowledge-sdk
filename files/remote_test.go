@@ -46,7 +46,7 @@ func TestRemoteFileClientUsesIsolatedAuthenticatedCapability(t *testing.T) {
 			if err != nil || readErr != nil || contentPart.FormName() != "content" || !bytes.Equal(content, want) || metadata.Input.SizeBytes != int64(len(want)) {
 				t.Fatalf("content=%q err=%v readErr=%v", content, err, readErr)
 			}
-			value := File{ID: "file_0123456789abcdef0123456789abcdef", WorkspaceID: "workspace-a", CreatedBy: "user-a", Filename: metadata.Input.Filename, ContentType: "text/plain", SizeBytes: metadata.Input.SizeBytes}
+			value := File{ID: "file_0123456789abcdef0123456789abcdef", TenantID: "tenant-a", CreatedBy: "user-a", Filename: metadata.Input.Filename, ContentType: "text/plain", SizeBytes: metadata.Input.SizeBytes}
 			raw, _ := json.Marshal(value)
 			_ = json.NewEncoder(writer).Encode(remoteResponse{Result: raw})
 		default:
@@ -59,13 +59,13 @@ func TestRemoteFileClientUsesIsolatedAuthenticatedCapability(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	file, err := client.Upload(t.Context(), Authority{RuntimeID: "runtime-a", WorkspaceID: "workspace-a", SubjectID: "user-a"}, Upload{ClientID: "upload-a", Filename: "note.txt", ContentType: "text/plain", Data: []byte("note")})
-	if err != nil || file.ID == "" || file.WorkspaceID != "workspace-a" {
+	file, err := client.Upload(t.Context(), Authority{RuntimeID: "runtime-a", TenantID: "tenant-a", SubjectID: "user-a"}, Upload{ClientID: "upload-a", Filename: "note.txt", ContentType: "text/plain", Data: []byte("note")})
+	if err != nil || file.ID == "" || file.TenantID != "tenant-a" {
 		t.Fatalf("file=%+v err=%v", file, err)
 	}
 	raw := []byte("streamed")
 	digest := sha256.Sum256(raw)
-	file, err = client.UploadStream(t.Context(), Authority{RuntimeID: "runtime-a", WorkspaceID: "workspace-a", SubjectID: "user-a"}, StreamUpload{ClientID: "upload-b", Filename: "stream.txt", ContentType: "text/plain", SizeBytes: int64(len(raw)), SHA256: hex.EncodeToString(digest[:]), Content: bytes.NewReader(raw)})
+	file, err = client.UploadStream(t.Context(), Authority{RuntimeID: "runtime-a", TenantID: "tenant-a", SubjectID: "user-a"}, StreamUpload{ClientID: "upload-b", Filename: "stream.txt", ContentType: "text/plain", SizeBytes: int64(len(raw)), SHA256: hex.EncodeToString(digest[:]), Content: bytes.NewReader(raw)})
 	if err != nil || file.ID == "" {
 		t.Fatalf("stream file=%+v err=%v", file, err)
 	}

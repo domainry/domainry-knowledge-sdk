@@ -13,7 +13,7 @@ import "slices"
 type Authority struct {
 	Known       bool     `json:"known"`
 	RuntimeID   string   `json:"runtime_id"`
-	WorkspaceID string   `json:"workspace_id"`
+	TenantID    string   `json:"tenant_id"`
 	UserID      string   `json:"user_id"`
 	RoleKey     string   `json:"role_key,omitempty"`
 	OrgID       string   `json:"org_id,omitempty"`
@@ -22,15 +22,15 @@ type Authority struct {
 }
 
 func AuthorityFromTools(value toolsdk.Authority) Authority {
-	return Authority{Known: value.Known, RuntimeID: value.RuntimeID, WorkspaceID: value.WorkspaceID, UserID: value.UserID, RoleKey: value.RoleKey}
+	return Authority{Known: value.Known, RuntimeID: value.RuntimeID, TenantID: value.TenantID, UserID: value.UserID, RoleKey: value.RoleKey}
 }
 
 func (value Authority) ToolsAuthority() toolsdk.Authority {
-	return toolsdk.Authority{Known: value.Known, RuntimeID: value.RuntimeID, WorkspaceID: value.WorkspaceID, UserID: value.UserID, RoleKey: value.RoleKey}
+	return toolsdk.Authority{Known: value.Known, RuntimeID: value.RuntimeID, TenantID: value.TenantID, UserID: value.UserID, RoleKey: value.RoleKey}
 }
 
 func (value Authority) Equal(other Authority) bool {
-	return value.Known == other.Known && value.RuntimeID == other.RuntimeID && value.WorkspaceID == other.WorkspaceID && value.UserID == other.UserID && value.RoleKey == other.RoleKey && value.OrgID == other.OrgID && slices.Equal(value.OrgScopeIDs, other.OrgScopeIDs) && value.AccountType == other.AccountType
+	return value.Known == other.Known && value.RuntimeID == other.RuntimeID && value.TenantID == other.TenantID && value.UserID == other.UserID && value.RoleKey == other.RoleKey && value.OrgID == other.OrgID && slices.Equal(value.OrgScopeIDs, other.OrgScopeIDs) && value.AccountType == other.AccountType
 }
 
 // Error is the shared structured Knowledge service error.

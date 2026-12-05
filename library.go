@@ -18,7 +18,7 @@ type KnowledgeAccessSubject struct {
 	ID   string `json:"id"`
 }
 
-// Libraries belong to a trusted Runtime/Workspace scope. Role is the current
+// Libraries belong to a trusted Runtime/Tenant scope. Role is the current
 // caller's membership, not a transferable grant. Personal libraries cannot be
 // given members. Creating a library does not configure a remote knowledge source.
 type KnowledgeLibrary struct {
@@ -98,7 +98,7 @@ type KnowledgeLibraryService interface {
 
 // The host resolves live Identity on every operation, evaluating facts loaded
 // by the application. Member validation accepts only active users of this
-// workspace. It must not create accounts or grant global Identity actions.
+// tenant. It must not create accounts or grant global Identity actions.
 type KnowledgeLibraryAuthorizer interface {
 	AuthorizeKnowledgeLibrary(context.Context, string, KnowledgeLibrary, Authority) error
 	ValidateKnowledgeLibraryMember(context.Context, string, Authority) error
